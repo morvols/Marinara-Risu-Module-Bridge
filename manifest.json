@@ -1,0 +1,13 @@
+{
+  "kind": "marinara.personal-extension",
+  "version": 1,
+  "config": {
+    "name": "Marinara Risu Module Bridge",
+    "version": "0.4.5",
+    "description": "리스AI(.charx / .risum / .module.charx) 모듈봇·보조 모듈 변환기 및 에셋·토글·CBS·디스플레이 런타임 브리지",
+    "runtime": "client",
+    "capabilities": ["full_page_access"],
+    "jsPath": "extension.js",
+    "cssPath": "extension.css"
+  }
+}

@@ -1,0 +1,665 @@
+/* Marinara Risu Module Bridge Stylesheet */
+
+/* React 안전 숨김: React의 className/자식 노드를 건드리지 않고 속성으로만 원본 숨김 */
+[data-mrisu-hide="1"] {
+  display: none !important;
+}
+
+/* 렌더링 오버레이 컨테이너 */
+.mrisu-rendered-view {
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+
+.mrisu-rendered-view p {
+  margin: 0 0 0.75em 0;
+}
+
+.mrisu-rendered-view p:last-child {
+  margin-bottom: 0;
+}
+
+.mrisu-rendered-view img {
+  max-width: 100%;
+  height: auto;
+}
+
+.mrisu-rendered-view pre {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 6px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  margin: 8px 0;
+}
+
+.mrisu-rendered-view code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+.mrisu-rendered-view .mrisu-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 11px;
+  margin: 2px 3px 2px 0;
+  border-radius: 7px;
+  border: 1px solid rgba(125, 211, 252, 0.42);
+  background: linear-gradient(180deg, rgba(20, 39, 75, 0.95), rgba(11, 22, 46, 0.98));
+  color: #f1f5f9;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.mrisu-rendered-view .mrisu-trigger-btn:hover {
+  border-color: #fde68a;
+  background: linear-gradient(180deg, rgba(30, 58, 108, 0.98), rgba(17, 34, 68, 0.98));
+  color: #ffffff;
+}
+
+.mrisu-rendered-view select {
+  color-scheme: dark;
+}
+
+.mrisu-rendered-view select option,
+.mrisu-rendered-view select optgroup {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+/* 확장 서랍 자동 인식을 위해 document.body 직계 <button>에 position: fixed 부여 (14..170px) */
+#mrisu-launcher.mrisu-launcher {
+  position: fixed;
+  right: 14px;
+  bottom: 84px;
+  z-index: 9500;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.92));
+  color: #f8fafc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(10px);
+  user-select: none;
+  touch-action: none;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+#mrisu-launcher.mrisu-launcher:hover {
+  transform: translateY(-1px);
+  border-color: rgba(248, 113, 113, 0.7);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+#mrisu-launcher.mrisu-launcher.mrisu-active::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #34d399;
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.9);
+}
+
+/* 모달 루트 */
+.mrisu-modal-root[hidden] {
+  display: none !important;
+}
+
+.mrisu-modal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  color: #e2e8f0;
+}
+
+.mrisu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.7);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.mrisu-dialog {
+  width: min(720px, 100%);
+  max-height: min(86vh, 780px);
+  background: linear-gradient(160deg, #0f172a 0%, #111827 100%);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mrisu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.85);
+}
+
+.mrisu-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mrisu-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.mrisu-version {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+  border: 1px solid rgba(248, 113, 113, 0.3);
+}
+
+.mrisu-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(30, 41, 59, 0.65);
+  color: #cbd5e1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.mrisu-close-btn:hover {
+  background: rgba(51, 65, 85, 0.9);
+  color: #f8fafc;
+}
+
+/* 탭 바 */
+.mrisu-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 10px 16px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.mrisu-tab-btn {
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.mrisu-tab-btn:hover {
+  color: #e2e8f0;
+  background: rgba(30, 41, 59, 0.45);
+}
+
+.mrisu-tab-btn.active {
+  color: #f8fafc;
+  background: rgba(30, 41, 59, 0.9);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+.mrisu-body {
+  padding: 16px 18px 20px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 드롭존 */
+.mrisu-dropzone {
+  flex-shrink: 0;
+  border: 2px dashed rgba(148, 163, 184, 0.35);
+  border-radius: 12px;
+  padding: 24px 16px;
+  text-align: center;
+  background: rgba(30, 41, 59, 0.35);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.mrisu-dropzone:hover,
+.mrisu-dropzone.dragover {
+  border-color: #f87171;
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.mrisu-dropzone-title {
+  font-weight: 600;
+  color: #f8fafc;
+  margin-bottom: 4px;
+}
+
+.mrisu-dropzone-sub {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* 미리보기 카드 */
+.mrisu-preview-card {
+  flex-shrink: 0;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+  padding: 14px;
+  background: rgba(30, 41, 59, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mrisu-preview-top {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.mrisu-avatar-thumb {
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #020617;
+  flex-shrink: 0;
+}
+
+.mrisu-preview-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.mrisu-preview-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0 0 6px;
+}
+
+.mrisu-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mrisu-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.26);
+}
+
+.mrisu-badge.warn {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+.mrisu-badge.ok {
+  background: rgba(52, 211, 153, 0.14);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+/* 폼 요소 */
+.mrisu-field {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mrisu-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.mrisu-select,
+.mrisu-input {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.85);
+  color: #f1f5f9;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.mrisu-select:focus,
+.mrisu-input:focus {
+  border-color: #f87171;
+}
+
+.mrisu-select option {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+.mrisu-row {
+  flex-shrink: 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.mrisu-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(30, 41, 59, 0.9);
+  color: #f1f5f9;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.mrisu-btn:hover:not(:disabled) {
+  background: rgba(51, 65, 85, 0.95);
+}
+
+.mrisu-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mrisu-btn.primary {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #ffffff;
+}
+
+.mrisu-btn.primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.mrisu-btn.danger {
+  background: rgba(127, 29, 29, 0.45);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+}
+
+.mrisu-btn.danger:hover:not(:disabled) {
+  background: rgba(153, 27, 27, 0.7);
+}
+
+/* 진행률 바 */
+.mrisu-progress-wrap {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mrisu-progress {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+}
+
+.mrisu-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ef4444, #f97316);
+  transition: width 0.12s linear;
+}
+
+.mrisu-status {
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.mrisu-status.err {
+  color: #fca5a5;
+}
+
+.mrisu-status.ok {
+  color: #6ee7b7;
+}
+
+/* 토글 그룹 */
+.mrisu-toggle-group {
+  flex-shrink: 0;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 10px;
+  background: rgba(30, 41, 59, 0.42);
+  overflow: visible;
+}
+
+.mrisu-toggle-group > summary {
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 12.5px;
+  color: #f8fafc;
+  cursor: pointer;
+  background: rgba(30, 41, 59, 0.65);
+  border-radius: 10px 10px 0 0;
+  user-select: none;
+}
+
+.mrisu-toggle-group:not([open]) > summary {
+  border-radius: 10px;
+}
+
+.mrisu-toggle-list {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mrisu-check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.mrisu-caption {
+  font-size: 11.5px;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+
+.mrisu-divider {
+  height: 1px;
+  background: rgba(148, 163, 184, 0.15);
+  margin: 4px 0;
+}
+
+.mrisu-divider-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 2px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #93c5fd;
+  letter-spacing: 0.02em;
+}
+
+.mrisu-divider-label::before,
+.mrisu-divider-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(148, 163, 184, 0.22);
+}
+
+.mrisu-aux-badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.mrisu-aux-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.52);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.mrisu-var-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.mrisu-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.85);
+  color: #f1f5f9;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  min-height: 60px;
+  resize: vertical;
+}
+
+.mrisu-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 10050;
+  max-width: min(92vw, 460px);
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  background: rgba(15, 23, 42, 0.96);
+  color: #f0f9ff;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
+  pointer-events: none;
+}
+
+/* 모듈 목록 및 에셋 샘플 */
+.mrisu-module-item {
+  flex-shrink: 0;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 10px;
+  padding: 12px;
+  background: rgba(30, 41, 59, 0.48);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mrisu-module-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mrisu-module-name {
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.mrisu-sample-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.mrisu-sample-card {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #020617;
+  display: flex;
+  flex-direction: column;
+}
+
+.mrisu-sample-card img {
+  width: 100%;
+  height: 88px;
+  object-fit: cover;
+  display: block;
+}
+
+.mrisu-sample-card span {
+  padding: 3px 5px;
+  font-size: 10px;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mrisu-empty {
+  text-align: center;
+  padding: 28px 14px;
+  color: #94a3b8;
+  font-size: 12.5px;
+  line-height: 1.6;
+}

@@ -1,0 +1,14 @@
+{
+  "name": "marinara-risu-module-bridge",
+  "version": "0.4.5",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/verify-bridge.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "fengari": "^0.1.5"
+  }
+}
